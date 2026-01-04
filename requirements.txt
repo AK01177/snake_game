@@ -1,0 +1,11 @@
+# Root-level requirements.txt for Railway detection
+# This file points to backend/requirements.txt
+# Railway will detect Python from this file
+
+# Core Flask dependencies
+Flask>=2.3.0
+flask-cors>=4.0.0
+
+# Production server
+gunicorn>=21.0.0
+
