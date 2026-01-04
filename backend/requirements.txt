@@ -1,0 +1,12 @@
+# Core Flask dependencies
+Flask>=2.3.0
+flask-cors>=4.0.0
+
+# Production server
+gunicorn>=21.0.0
+
+# Note: TensorFlow removed - not used in current AI implementation
+# The AI uses pathfinding algorithms (Dijkstra), not neural networks
+# If you need ML features later, add:
+# tensorflow>=2.13.0
+# numpy>=1.24.0

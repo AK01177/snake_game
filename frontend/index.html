@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1 class="game-title">ADVANCED SNAKE</h1>
+            <p class="game-subtitle">Multi-Player • AI Powered • Competitive</p>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="menu-screen">
+            <div class="mode-selection">
+                <div class="mode-card">
+                    <div class="mode-icon">👥</div>
+                    <h3>2 Player Mode</h3>
+                    <p>Compete against a friend</p>
+                    <div class="mode-controls">
+                        <div class="control-info">
+                            <span>Player 1:</span>
+                            <div class="keys">↑↓←→</div>
+                        </div>
+                        <div class="control-info">
+                            <span>Player 2:</span>
+                            <div class="keys">WASD</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary start-btn" id="start2PlayerBtn">Start Game</button>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-icon">🤖</div>
+                    <h3>Player vs AI</h3>
+                    <p>Challenge the AI opponent</p>
+                    <div class="mode-controls">
+                        <div class="control-info">
+                            <span>Player:</span>
+                            <div class="keys">↑↓←→</div>
+                        </div>
+                        <div class="ai-indicator">
+                            <span class="ai-status" id="aiStatus">AI Ready</span>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-selection">
+                        <label>Difficulty:</label>
+                        <select id="difficultySelect">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="map-selection">
+                        <label>Map:</label>
+                        <select id="mapSelect">
+                            <option value="plain" selected>Plain</option>
+                            <option value="few_obstacles">Few Obstacles</option>
+                            <option value="many_obstacles">Many Obstacles</option>
+                            <option value="moving_obstacles">Moving Obstacles</option>
+                        </select>
+                    </div>
+                    
+                    <div class="obstacle-count-selection hidden" id="obstacleCountSelection">
+                        <label>Moving Obstacles:</label>
+                        <input type="number" id="obstacleCount" min="1" max="10" value="3">
+                    </div>
+                    
+                    <button class="btn btn-primary start-btn" id="startAIBtn">Start Game</button>
+                </div>
+            </div>
+
+            <div class="game-rules">
+                <h4>Game Rules</h4>
+                <ul>
+                    <li>🍎 Eat your food: +1 score, +1 length</li>
+                    <li>🍊 Eat opponent's food: -1 score, -1 length</li>
+                    <li>💥 Collide with opponent: -1 score, -1 segment</li>
+                    <li>⏱️ Match duration: 60 seconds</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen hidden">
+            <div class="game-info">
+                <div class="player-info player1-info">
+                    <h3>Player 1</h3>
+                    <div class="score" id="player1Score">0</div>
+                    <div class="length">Length: <span id="player1Length">3</span></div>
+                </div>
+                
+                <div class="game-status">
+                    <div class="timer" id="timer">60</div>
+                    <div class="game-mode" id="currentGameMode">2 Player Mode</div>
+                    <button class="btn btn-secondary" id="pauseBtn">Pause</button>
+                </div>
+                
+                <div class="player-info player2-info">
+                    <h3 id="player2Name">Player 2</h3>
+                    <div class="score" id="player2Score">0</div>
+                    <div class="length">Length: <span id="player2Length">3</span></div>
+                </div>
+            </div>
+
+            <div class="game-canvas-container">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div class="game-overlay hidden" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">Game Over</h2>
+                        <p id="overlayMessage">Time's up!</p>
+                        <div class="overlay-buttons">
+                            <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                            <button class="btn btn-secondary" id="backToMenuBtn">Back to Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn btn-secondary" id="backBtn">← Back to Menu</button>
+                <div class="connection-status">
+                    <span class="status-indicator" id="connectionStatus">●</span>
+                    <span id="connectionText">Connected</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen hidden">
+            <div class="loading-spinner"></div>
+            <p>Connecting to AI Server...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
